@@ -131,15 +131,7 @@ function AboutStory() {
             {story.label}
           </h2>
         </header>
-        <figure className="mt-8">
-          <PaintReveal src={story.art} className="aspect-[1090/328] w-full rounded-[18px]" />
-          <figcaption className="mt-2 text-right font-montserrat text-[11px] text-ink/45">
-            {story.artCaption}{' '}
-            <a href={story.artCredit.href} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
-              {story.artCredit.text}
-            </a>
-          </figcaption>
-        </figure>
+        <PaintReveal src={story.art} className="mt-8 aspect-[1090/328] w-full rounded-[18px]" />
         <Reveal as="p" className="mt-10 max-w-2xl font-montserrat text-[17px] leading-[1.75] text-ink/80">
           {story.description}
         </Reveal>
