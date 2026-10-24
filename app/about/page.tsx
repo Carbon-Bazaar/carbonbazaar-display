@@ -6,7 +6,7 @@ import { SmoothScroll } from '@/components/landing/motion';
 export default function About() {
   return (
     <SmoothScroll>
-      <LandingNav />
+      <LandingNav tone="paper" />
       <main className="bg-paper">
         <AboutPage />
       </main>

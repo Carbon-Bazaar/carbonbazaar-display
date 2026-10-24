@@ -20,7 +20,8 @@ const itemKey = (item: Item) => ('href' in item ? item.href : item.id);
  * Landing navigation: transparent over the hero at first, a frosted paper bar
  * once scrolled; it stays pinned to the top while scrolling.
  */
-export default function LandingNav() {
+/** `paper`: dark logo and links from the top (for pages whose hero is light paper, e.g. About). */
+export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' }) {
   const scrollToId = useScrollToId();
   const pathname = usePathname();
   const { scrollY } = useScroll();
@@ -59,7 +60,7 @@ export default function LandingNav() {
   const isActive = (item: Item) => ('href' in item ? pathname?.startsWith(item.href) ?? false : activeId === item.id);
 
   // Over the hero (top of page) the bar is transparent with light type.
-  const light = !scrolled && !menuOpen;
+  const light = tone === 'auto' && !scrolled && !menuOpen;
 
   return (
     <>

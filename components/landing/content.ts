@@ -153,21 +153,25 @@ export const FOOTER = {
 
 /* ───────────────────────── About page ───────────────────────── */
 
-// Images on this page are used nowhere else on the site. Landscape photos are CC0 1.0 from Wikimedia Commons
-// (no attribution required), lightly graded to the site's paper palette: hero "Rice Field In Khandepar Goa" by
-// Satarker Samiksha, band "Areca-nut palms at Ponda, Goa" by ShanuBoy, closing "Monsoon view of the Sengottai Gap" by Planemad.
+// Images on this page are used nowhere else on the site. The hero and the About us band are watercolour
+// paintings made from photos of Goa, in the style of the site's illustrations: hero after "Sal River in
+// Cavelossim, Goa" by Hardeep Asrani (CC0, wordpress.org/photos); band after "Paddy Fields of South Goa"
+// by iMahesh (CC BY-SA 4.0, Wikimedia Commons; credited under the image, the painting is shared under the
+// same licence). Closing: "Monsoon view of the Sengottai Gap" by Planemad (CC0).
 export const ABOUT = {
   hero: {
     eyebrow: 'About us',
     title: 'Climate equity for all.',
     body: 'We are building a carbon marketplace where the communities who protect forests, plantations and coastlines are the ones who benefit.',
-    art: '/images/about/hero-khandepar.webp',
+    art: '/images/about/hero-sal-watercolour.webp',
   },
   story: {
     label: 'About us',
     photo: '/images/team/founders.webp',
     photoAlt: 'Founders Pranav Naik and Shrinivas Inamdar',
-    art: '/images/about/band-ponda-areca.webp',
+    art: '/images/about/band-dangorim-watercolour.webp',
+    artCaption: 'Paddy fields near Dangorim, Goa. Painted after a photo by',
+    artCredit: { text: 'iMahesh (CC BY-SA 4.0)', href: 'https://commons.wikimedia.org/wiki/File:Paddy_Fields_of_South_Goa.jpg' },
     description:
       'CarbonBazaar is a climate-tech platform from Goa that helps communities and landowners turn the forests, plantations and coastlines they protect into verified carbon credits. We take every project from onboarding through third-party verification to on-chain tokenization, then sell fractional credits on a transparent marketplace with no middlemen, so small businesses can offset affordably and the people restoring the land are fairly paid.',
   },

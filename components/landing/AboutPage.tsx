@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Leaf, Linkedin, Mail } from 'lucide-react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { ABOUT, INVITE } from './content';
 import { EASE, PaintReveal, Reveal, RevealText } from './motion';
 
@@ -31,59 +31,79 @@ export default function AboutPage() {
 
 function AboutHero() {
   const ref = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const artScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const artY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   return (
-    <section ref={ref} aria-labelledby="about-title" className="relative flex min-h-[88svh] items-end overflow-hidden bg-brand-ink">
-      <motion.div aria-hidden="true" style={{ scale: artScale }} className="absolute inset-0">
-        <Image src={ABOUT.hero.art} alt="" fill priority sizes="100vw" className="object-cover" />
-      </motion.div>
-      {/* light touch so the landscape stays luminous; darker only where the copy sits (left / bottom) */}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-brand-ink/20 to-brand-ink/10" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-brand-ink/70 via-brand-ink/25 to-transparent" />
-
-      <motion.div style={{ y: copyY }} className="relative mx-auto w-full max-w-[1440px] px-6 pb-16 pt-40 sm:px-10 lg:px-12 lg:pb-24">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-          className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.32em] text-white/85"
-        >
-          {ABOUT.hero.eyebrow}
-        </motion.p>
-        <RevealText
-          as="h1"
-          id="about-title"
-          text={ABOUT.hero.title}
-          immediate
-          delay={0.35}
-          className="mt-5 max-w-4xl font-gambetta text-[clamp(2.6rem,7vw,6.5rem)] font-semibold leading-[1.02] tracking-[-0.015em] !text-white [text-wrap:balance]"
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: 0.9 }}
-          className="mt-6 max-w-xl font-montserrat text-[16px] font-medium leading-relaxed text-white/90 sm:text-[18px]"
-        >
-          {ABOUT.hero.body}
-        </motion.p>
+    <section ref={ref} aria-labelledby="about-title" className="bg-paper-texture relative overflow-hidden pt-24 lg:pt-28">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pb-16 sm:px-10 lg:min-h-[86svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 lg:px-12 lg:pb-24">
+        {/* The painting: Goa's Sal River in watercolour, blooming open like wet pigment */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: EASE, delay: 1.1 }}
-          className="mt-8"
+          aria-hidden="true"
+          className="relative aspect-[16/10] w-full lg:order-2"
+          initial={reduceMotion ? false : { '--bloom': '40%' }}
+          animate={{ '--bloom': '260%' }}
+          transition={{ duration: 2.4, ease: EASE, delay: 0.15 }}
+          style={{
+            WebkitMaskImage: 'url(/textures/ink-bloom-mask.webp)',
+            maskImage: 'url(/textures/ink-bloom-mask.webp)',
+            WebkitMaskRepeat: 'no-repeat',
+            maskRepeat: 'no-repeat',
+            WebkitMaskPosition: '55% 50%',
+            maskPosition: '55% 50%',
+            WebkitMaskSize: 'var(--bloom) var(--bloom)',
+            maskSize: 'var(--bloom) var(--bloom)',
+            ['--bloom' as string]: '260%',
+          }}
         >
-          <Link
-            href="/#contact"
-            className="group inline-flex h-12 items-center gap-2.5 rounded-full border border-white/60 px-7 font-montserrat text-[15px] font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
-          >
-            Get in touch
-            <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          <motion.div style={{ y: artY }} className="absolute inset-0">
+            <Image src={ABOUT.hero.art} alt="" fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+        <motion.div style={{ y: copyY }} className="lg:order-1">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+            className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.32em] text-brand-green"
+          >
+            {ABOUT.hero.eyebrow}
+          </motion.p>
+          <RevealText
+            as="h1"
+            id="about-title"
+            text={ABOUT.hero.title}
+            immediate
+            delay={0.35}
+            className="mt-5 font-gambetta text-[clamp(2.6rem,5.6vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.015em] !text-ink [text-wrap:balance]"
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 0.9 }}
+            className="mt-6 max-w-md font-montserrat text-[16px] leading-relaxed text-ink/75 sm:text-[17px]"
+          >
+            {ABOUT.hero.body}
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: EASE, delay: 1.1 }}
+            className="mt-8"
+          >
+            <Link
+              href="/#contact"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-brand-green px-7 font-montserrat text-[15px] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(70,153,39,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-green-hover"
+            >
+              Get in touch
+              <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -111,7 +131,15 @@ function AboutStory() {
             {story.label}
           </h2>
         </header>
-        <PaintReveal src={story.art} className="mt-8 aspect-[1090/328] w-full rounded-[18px]" />
+        <figure className="mt-8">
+          <PaintReveal src={story.art} className="aspect-[1090/328] w-full rounded-[18px]" />
+          <figcaption className="mt-2 text-right font-montserrat text-[11px] text-ink/45">
+            {story.artCaption}{' '}
+            <a href={story.artCredit.href} target="_blank" rel="noopener noreferrer" className="underline-offset-2 hover:underline">
+              {story.artCredit.text}
+            </a>
+          </figcaption>
+        </figure>
         <Reveal as="p" className="mt-10 max-w-2xl font-montserrat text-[17px] leading-[1.75] text-ink/80">
           {story.description}
         </Reveal>
