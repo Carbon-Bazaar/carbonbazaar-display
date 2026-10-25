@@ -6,7 +6,8 @@ import { cn } from '@/lib/utils';
  * stays crisp at every size. Replace with the official vector when supplied.
  */
 interface BrandLogoProps {
-  size?: 'sm' | 'md' | 'lg';
+  /** `inherit` takes the font size from the parent (e.g. the giant footer logo). */
+  size?: 'sm' | 'md' | 'lg' | 'inherit';
   showTagline?: boolean;
   /** "light" for use over dark imagery. */
   tone?: 'brand' | 'light';
@@ -22,6 +23,7 @@ const SIZES = {
   sm: 'text-[26px]',
   md: 'text-[34px]',
   lg: 'text-[46px]',
+  inherit: 'text-[1em]',
 } as const;
 
 function LeafGlyph({ fill, stroke }: { fill: string; stroke: string }) {

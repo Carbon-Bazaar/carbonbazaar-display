@@ -6,13 +6,15 @@ import { ArrowUpRight, Linkedin, Mail, MapPin } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ABOUT_LINK, FOOTER, SECTION_IDS, SUPPORTERS } from './content';
 import { useScrollToId } from './motion';
+import BrandLogo from './BrandLogo';
 
-/** Footer with the Carbon Bazaar logo, half-cropped at the bottom, rising out of the ground as you reach the end. */
+/** Footer with the full Carbon Bazaar logo, settling into place as you reach the end. */
 export default function LandingFooter() {
   const ref = useRef<HTMLElement>(null);
   const scrollToId = useScrollToId();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
-  const logoY = useTransform(scrollYProgress, [0.35, 0.95], ['55%', '0%']);
+  const logoY = useTransform(scrollYProgress, [0.4, 0.95], ['30%', '0%']);
+  const logoOpacity = useTransform(scrollYProgress, [0.4, 0.85], [0, 1]);
 
   return (
     <footer ref={ref} className="relative z-10 overflow-hidden bg-brand-ink font-montserrat text-white">
@@ -80,17 +82,11 @@ export default function LandingFooter() {
         </div>
       </div>
 
-      {/* Giant logo, half-cropped by the bottom of the page; rises into place as you reach the end */}
-      <div aria-hidden="true" className="relative mx-auto aspect-[16/1] w-[min(94vw,1360px)] select-none overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <motion.img
-          src="/images/brand/footer-logo.webp"
-          alt=""
-          width={1600}
-          height={200}
-          style={{ y: logoY }}
-          className="absolute inset-x-0 top-0 h-auto w-full"
-        />
+      {/* Giant logo (the site's vector wordmark), shown in full; settles into place as you reach the end */}
+      <div aria-hidden="true" className="relative select-none px-2 pb-10 pt-2 text-center text-[clamp(3.6rem,15.6vw,14.5rem)] leading-none sm:pb-14">
+        <motion.div style={{ y: logoY, opacity: logoOpacity }} className="inline-block">
+          <BrandLogo size="inherit" tone="light" />
+        </motion.div>
       </div>
     </footer>
   );
