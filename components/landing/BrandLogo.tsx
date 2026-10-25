@@ -30,7 +30,8 @@ function LeafGlyph({ fill, stroke }: { fill: string; stroke: string }) {
   return (
     <svg
       viewBox="0 0 24 34"
-      className="mx-[0.02em] inline-block h-[0.9em] w-[0.62em] translate-y-[0.06em] align-baseline"
+      // negative side margins cancel the glyph's built-in padding so B–leaf–N match the normal letter gap
+      className="-ml-[0.0525em] -mr-[0.0275em] inline-block h-[0.9em] w-[0.62em] translate-y-[0.06em] align-baseline"
       fill="none"
       aria-hidden="true"
     >

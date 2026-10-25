@@ -83,7 +83,7 @@ export default function LandingFooter() {
       </div>
 
       {/* Giant logo (the site's vector wordmark), shown in full; settles into place as you reach the end */}
-      <div aria-hidden="true" className="relative select-none px-2 pb-10 pt-2 text-center text-[clamp(3.6rem,15.6vw,14.5rem)] leading-none sm:pb-14">
+      <div aria-hidden="true" className="relative select-none px-2 pb-12 pt-4 text-center text-[clamp(2.4rem,7.5vw,6.25rem)] leading-none sm:pb-16">
         <motion.div style={{ y: logoY, opacity: logoOpacity }} className="inline-block">
           <BrandLogo size="inherit" tone="light" />
         </motion.div>
