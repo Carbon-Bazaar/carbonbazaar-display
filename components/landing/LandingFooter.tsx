@@ -7,13 +7,12 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { ABOUT_LINK, FOOTER, SECTION_IDS, SUPPORTERS } from './content';
 import { useScrollToId } from './motion';
 
-const WORDMARK = ['C', 'A', 'R', 'B', 'O', 'N', ' ', 'B', 'A', 'Z', 'A', 'A', 'R'];
-
-/** Footer with a giant wordmark whose letters rise out of the ground as you reach the end. */
+/** Footer with the Carbon Bazaar logo, half-cropped at the bottom, rising out of the ground as you reach the end. */
 export default function LandingFooter() {
   const ref = useRef<HTMLElement>(null);
   const scrollToId = useScrollToId();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const logoY = useTransform(scrollYProgress, [0.35, 0.95], ['55%', '0%']);
 
   return (
     <footer ref={ref} className="relative z-10 overflow-hidden bg-brand-ink font-montserrat text-white">
@@ -81,29 +80,19 @@ export default function LandingFooter() {
         </div>
       </div>
 
-      {/* Giant wordmark */}
-      <p
-        aria-hidden="true"
-        className="relative flex select-none justify-center whitespace-pre px-2 pb-2 font-bebas text-[clamp(4.5rem,17.5vw,19rem)] leading-[0.8] tracking-[0.01em]"
-      >
-        {WORDMARK.map((letter, i) => (
-          <Letter key={i} letter={letter} index={i} progress={scrollYProgress} />
-        ))}
-      </p>
+      {/* Giant logo, half-cropped by the bottom of the page; rises into place as you reach the end */}
+      <div aria-hidden="true" className="relative mx-auto aspect-[16/1] w-[min(94vw,1360px)] select-none overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <motion.img
+          src="/images/brand/footer-logo.webp"
+          alt=""
+          width={1600}
+          height={200}
+          style={{ y: logoY }}
+          className="absolute inset-x-0 top-0 h-auto w-full"
+        />
+      </div>
     </footer>
-  );
-}
-
-function Letter({ letter, index, progress }: { letter: string; index: number; progress: ReturnType<typeof useScroll>['scrollYProgress'] }) {
-  const start = 0.35 + index * 0.025;
-  const y = useTransform(progress, [start, start + 0.35], ['65%', '0%']);
-  const isBazaar = index > 6;
-  return (
-    <span className="inline-block overflow-hidden">
-      <motion.span style={{ y }} className={`inline-block ${isBazaar ? 'text-[#7FB3DA]' : 'text-[#8CC66F]'}`}>
-        {letter}
-      </motion.span>
-    </span>
   );
 }
 
