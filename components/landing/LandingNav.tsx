@@ -7,14 +7,10 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { cn } from '@/lib/utils';
 import BrandLogo from './BrandLogo';
-import { ABOUT_LINK, NAV_LINKS, SECTION_IDS } from './content';
+import { NAV_LINKS, SECTION_IDS, SITE_NAME, type NavLink } from './content';
 import { EASE, useScrollToId } from './motion';
 
-/** Section links (scroll on the home page) with the About page slotted in before Contact. */
-const ITEMS = [...NAV_LINKS.slice(0, -1), ABOUT_LINK, ...NAV_LINKS.slice(-1)];
-type Item = (typeof ITEMS)[number] | { label: string; id: string };
-
-const itemKey = (item: Item) => ('href' in item ? item.href : item.id);
+const itemKey = (item: NavLink) => ('href' in item ? item.href : item.id);
 
 /**
  * Landing navigation: transparent over the hero at first, a frosted paper bar
@@ -37,7 +33,7 @@ export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' 
       (entries) => entries.forEach((entry) => entry.isIntersecting && setActiveId(entry.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    [SECTION_IDS.home, ...NAV_LINKS.map((l) => l.id)].forEach((id) => {
+    Object.values(SECTION_IDS).forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -57,7 +53,7 @@ export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' 
     scrollToId(id);
   };
 
-  const isActive = (item: Item) => ('href' in item ? pathname?.startsWith(item.href) ?? false : activeId === item.id);
+  const isActive = (item: NavLink) => ('href' in item ? pathname?.startsWith(item.href) ?? false : activeId === item.id);
 
   // Over the hero (top of page) the bar is transparent with light type.
   const light = tone === 'auto' && !scrolled && !menuOpen;
@@ -72,12 +68,12 @@ export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' 
         )}
       >
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-12">
-          <button type="button" onClick={() => go(SECTION_IDS.home)} aria-label="Carbon Bazaar, home" className="shrink-0">
+          <button type="button" onClick={() => go(SECTION_IDS.home)} aria-label={`${SITE_NAME}, home`} className="shrink-0">
             <BrandLogo size="sm" tone={light ? 'light' : 'brand'} />
           </button>
 
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-            {ITEMS.map((item) => {
+            {NAV_LINKS.map((item) => {
               const active = isActive(item);
               const className = cn(
                 'group relative py-2 font-montserrat text-[14px] font-medium transition-colors',
@@ -135,7 +131,7 @@ export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' 
             className="bg-paper-texture fixed inset-0 z-40 flex flex-col overflow-y-auto px-6 pb-10 pt-28 lg:hidden"
           >
             <nav aria-label="Main" className="flex flex-col">
-              {([{ label: 'Home', id: SECTION_IDS.home }, ...ITEMS] as Item[]).map((item, i) => (
+              {([{ label: 'Home', id: SECTION_IDS.home }, ...NAV_LINKS] as NavLink[]).map((item, i) => (
                 <motion.div
                   key={itemKey(item)}
                   initial={{ opacity: 0, y: 30 }}

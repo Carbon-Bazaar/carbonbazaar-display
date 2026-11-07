@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Founders photo originals (the site uses optimised copies in public/images/team)
+founders/

@@ -13,7 +13,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import { animate, motion, MotionConfig, useInView, useReducedMotion } from 'motion/react';
+import { motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 /** Signature easing — a long, soft deceleration (expo-out family). */
@@ -72,8 +72,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   );
 
   // Arriving with a hash (e.g. "/#impact" from the About page): land below the fixed header.
-  // Sections above can still grow after mount (the pinned journey measures its track), so keep
-  // re-aiming while the page settles, and stop the moment the visitor scrolls themselves.
+  // Sections above can still grow after mount (the pinned track measures itself) and the browser and
+  // router make their own jump to the hash, so keep re-aiming while the page settles, and stop the
+  // moment the visitor scrolls themselves.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
@@ -81,6 +82,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       const el = document.getElementById(id);
       if (!el) return;
       const offset = id === 'home' ? 0 : NAV_OFFSET;
+      if (Math.abs(el.getBoundingClientRect().top + offset) < 2) return;
       if (lenisRef.current) {
         lenisRef.current.resize(); // Lenis caches the scroll limit; the page may just have grown
         lenisRef.current.scrollTo(el, { offset, immediate: true, force: true });
@@ -88,14 +90,18 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset });
     };
     const resize = new ResizeObserver(land);
+    const settle = setInterval(land, 150);
     const stop = () => {
       resize.disconnect();
+      clearInterval(settle);
       clearTimeout(timer);
+      window.removeEventListener('pointerdown', stop);
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop);
     };
     const timer = setTimeout(stop, 2500);
+    window.addEventListener('pointerdown', stop, { passive: true });
     window.addEventListener('wheel', stop, { passive: true });
     window.addEventListener('touchstart', stop, { passive: true });
     window.addEventListener('keydown', stop);
@@ -231,45 +237,5 @@ export function PaintReveal({ src, alt = '', className, sizes = '(min-width: 102
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
       </motion.div>
     </motion.div>
-  );
-}
-
-/* ───────────────────────── Counter ───────────────────────── */
-
-interface CounterProps {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  duration?: number;
-  className?: string;
-}
-
-const formatCount = (n: number) => Math.round(n).toLocaleString('en-IN');
-
-/** Counts up from zero the first time it scrolls into view (final value is server-rendered). */
-export function Counter({ value, prefix = '', suffix = '', duration = 2.2, className }: CounterProps) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!inView || !node || reduceMotion || value === 0) return;
-    const controls = animate(0, value, {
-      duration,
-      ease: EASE,
-      onUpdate: (v) => {
-        node.textContent = `${prefix}${formatCount(v)}${suffix}`;
-      },
-    });
-    return () => controls.stop();
-  }, [inView, reduceMotion, value, prefix, suffix, duration]);
-
-  return (
-    <span ref={ref} className={cn('tabular-nums', className)}>
-      {prefix}
-      {formatCount(value)}
-      {suffix}
-    </span>
   );
 }

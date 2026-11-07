@@ -1,9 +1,9 @@
-'use client';
-
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Inter, Playfair_Display, Montserrat, Bebas_Neue } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
+import { CONTACT_DETAILS, HERO, SITE_NAME, SITE_URL } from '@/components/landing/content';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const playfair = Playfair_Display({
@@ -17,6 +17,39 @@ const bebas = Bebas_Neue({ subsets: ['latin'], variable: '--font-bebas', weight:
 // Landing hero headline — Gambetta by Indian Type Foundry (Fontshare, ITF Free Font License; file unmodified, see app/fonts/gambetta)
 const gambetta = localFont({ src: './fonts/gambetta/Gambetta-Semibold.woff2', weight: '600', style: 'normal', variable: '--font-gambetta', display: 'swap' });
 
+const SITE_TITLE = `${SITE_NAME} | Carbon removal and carbon market infrastructure for India`;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HERO.description,
+  openGraph: { title: SITE_TITLE, description: HERO.description, url: SITE_URL, siteName: SITE_NAME, type: 'website' },
+  icons: {
+    icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' }],
+    apple: '/apple-touch-icon.png',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#7FB069',
+};
+
+const ORGANIZATION_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Carbn Bazaar Private Limited',
+  alternateName: 'Carbon Bazaar',
+  url: SITE_URL,
+  logo: `${SITE_URL}/apple-touch-icon.png`,
+  email: CONTACT_DETAILS.email,
+  founders: [
+    { '@type': 'Person', name: 'Pranav Premanand Naik', jobTitle: 'Founder and CEO' },
+    { '@type': 'Person', name: 'Shrinivas Gururaj Inamdar', jobTitle: 'Co-Founder and COO' },
+  ],
+  description: HERO.description,
+  sameAs: [CONTACT_DETAILS.linkedin],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -25,58 +58,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <title>CarbonBazaar - Climate Equity for All</title>
-        <meta name="description" content="CarbonBazaar is a blockchain-powered carbon credit marketplace enabling blue carbon restoration, MSME-friendly fractional credits, and full transparency." />
-        <link rel="canonical" href="https://carbonbazaar.shop" />
-
-        <Script id="schema-org" type="application/ld+json" strategy="beforeInteractive">
-          {`{
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            "name": "CarbonBazaar",
-            "url": "https://carbonbazaar.shop",
-            "logo": "https://carbonbazaar.shop/logo.png",
-            "founders": [
-              {
-                "@type": "Person",
-                "name": "Pranav Naik",
-                "jobTitle": "CEO",
-                "url": "https://carbonbazaar.shop"
-              },
-              {
-                "@type": "Person",
-                "name": "Shrinivas Inamdar",
-                "jobTitle": "COO",
-                "url": "https://carbonbazaar.shop"
-              },
-              {
-                "@type": "Person",
-                "name": "Jay Rane",
-                "jobTitle": "CTO",
-                "url": "https://carbonbazaar.shop",
-                "sameAs": ["https://www.linkedin.com/in/jayrane"]
-              }
-            ],
-            "description": "CarbonBazaar is a blockchain-powered carbon credit marketplace enabling blue carbon restoration, MSME-friendly fractional credits, and full transparency.",
-            "sameAs": ["https://www.linkedin.com/company/carbon-bazaar/"]
-          }`}
-        </Script>
-
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta name="theme-color" content="#7FB069" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }} />
 
         <Script id="ai-meta" strategy="beforeInteractive">
-          {`window.__CARBONBAZAAR_AI_META__ = {
-            brand: "CarbonBazaar",
-            leadership: {
-              CEO: "Pranav Naik",
-              COO: "Shrinivas Inamdar"
-            },
-            domain: "carbonbazaar.shop",
-            description: "CarbonBazaar is a blockchain-powered carbon credit marketplace enabling blue carbon restoration and transparent climate action."
-          };`}
+          {`window.__CARBONBAZAAR_AI_META__ = ${JSON.stringify({
+            brand: SITE_NAME,
+            leadership: { CEO: 'Pranav Premanand Naik', COO: 'Shrinivas Gururaj Inamdar' },
+            domain: 'www.carbonbazaar.co.in',
+            description: HERO.description,
+          })};`}
         </Script>
 
         {/* Google tag (gtag.js) */}

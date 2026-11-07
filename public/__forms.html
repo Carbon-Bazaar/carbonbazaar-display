@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Netlify Forms reads these at deploy time. The real forms post here from the browser (components/landing/LeadForm.tsx). Keep field names in sync with FORMS in components/landing/content.ts. -->
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Forms</title></head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input name="organisation" /><input name="email" /><input name="phone" /><select name="about"><option>Other</option></select><textarea name="message"></textarea>
+    </form>
+    <form name="invite-to-speak" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input name="organisation" /><input name="email" /><select name="audience"><option>Other</option></select><input name="people" /><input name="dates" /><select name="language"><option>English</option></select><textarea name="message"></textarea>
+    </form>
+    <form name="register-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" /><input name="name" /><input name="organisation" /><input name="email" /><input name="tonnes_per_year" /><input name="delivery_years" /><textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

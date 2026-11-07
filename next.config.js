@@ -5,7 +5,7 @@ const nextConfig = {
     unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'carbonbazaar.shop' },
+      { protocol: 'https', hostname: 'www.carbonbazaar.co.in' },
     ],
   },
   poweredByHeader: false,

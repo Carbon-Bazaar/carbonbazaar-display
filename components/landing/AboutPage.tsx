@@ -3,15 +3,15 @@
 import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Leaf, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Leaf, Linkedin, Mail } from 'lucide-react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { ABOUT, INVITE } from './content';
+import { ABOUT, CONTACT_DETAILS, SUPPORTERS } from './content';
 import { EASE, PaintReveal, Reveal, RevealText } from './motion';
 
 /**
  * About us, after altcarbon.com/about: a full-bleed mission hero, the story beside
  * a stacked photo and painted art, a contact strip, the founders, and a closing
- * painted panel with ways to work together.
+ * painted panel with the organisations supporting us.
  */
 export default function AboutPage() {
   return (
@@ -21,7 +21,7 @@ export default function AboutPage() {
         <AboutStory />
         <TalkStrip />
         <Team />
-        <Closing />
+        <Supporters />
       </div>
     </>
   );
@@ -64,21 +64,13 @@ function AboutHero() {
         </motion.div>
 
         <motion.div style={{ y: copyY }} className="lg:order-1">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-            className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.32em] text-brand-green"
-          >
-            {ABOUT.hero.eyebrow}
-          </motion.p>
           <RevealText
             as="h1"
             id="about-title"
             text={ABOUT.hero.title}
             immediate
             delay={0.35}
-            className="mt-5 font-gambetta text-[clamp(2.6rem,5.6vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.015em] !text-ink [text-wrap:balance]"
+            className="font-gambetta text-[clamp(2.6rem,5.6vw,5.5rem)] font-semibold leading-[1.02] tracking-[-0.015em] !text-ink [text-wrap:balance]"
           />
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -95,10 +87,10 @@ function AboutHero() {
             className="mt-8"
           >
             <Link
-              href="/#contact"
+              href={ABOUT.hero.cta.href}
               className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-brand-green px-7 font-montserrat text-[15px] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(70,153,39,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-green-hover"
             >
-              Get in touch
+              {ABOUT.hero.cta.label}
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </motion.div>
@@ -132,9 +124,13 @@ function AboutStory() {
           </h2>
         </header>
         <PaintReveal src={story.art} className="mt-8 aspect-[1090/328] w-full rounded-[18px]" />
-        <Reveal as="p" className="mt-10 max-w-2xl font-montserrat text-[17px] leading-[1.75] text-ink/80">
-          {story.description}
-        </Reveal>
+        <div className="mt-10 max-w-2xl space-y-6">
+          {story.paragraphs.map((paragraph, i) => (
+            <Reveal key={paragraph} as="p" delay={i * 0.1} className="font-montserrat text-[17px] leading-[1.75] text-ink/80">
+              {paragraph}
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -149,7 +145,7 @@ function TalkStrip() {
         <p className="max-w-xl font-playfair text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight text-ink">{ABOUT.talk}</p>
         <div className="flex flex-wrap gap-3">
           <a
-            href={INVITE.linkedin}
+            href={CONTACT_DETAILS.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 items-center gap-2 rounded-full border border-ink/25 px-6 font-montserrat text-[15px] font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/50"
@@ -158,7 +154,7 @@ function TalkStrip() {
             Connect on LinkedIn
           </a>
           <a
-            href={`mailto:${INVITE.email}`}
+            href={`mailto:${CONTACT_DETAILS.email}`}
             className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-green px-6 font-montserrat text-[15px] font-semibold text-white shadow-[0_10px_30px_-12px_rgba(70,153,39,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-green-hover"
           >
             <Mail size={17} aria-hidden="true" />
@@ -229,35 +225,35 @@ function Portrait({ name, initials, photo }: { name: string; initials: string; p
   );
 }
 
-/* ───────────────────────── Closing ───────────────────────── */
+/* ───────────────────────── Supported by ───────────────────────── */
 
-function Closing() {
-  const { closing } = ABOUT;
+function Supporters() {
+  const { supporters } = ABOUT;
   return (
-    <section aria-labelledby="closing-title" className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10 lg:px-12 lg:pb-32">
+    <section aria-labelledby="supporters-title" className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10 lg:px-12 lg:pb-32">
       <div className="grid overflow-hidden rounded-[22px] border border-ink/15 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="relative min-h-[320px] overflow-hidden bg-brand-ink lg:min-h-[520px]">
-          <PaintReveal src={closing.art} className="absolute inset-0" sizes="(min-width: 1024px) 40vw, 100vw" />
+        <div className="relative min-h-[320px] overflow-hidden bg-brand-ink lg:min-h-[420px]">
+          <PaintReveal src={supporters.art} className="absolute inset-0" sizes="(min-width: 1024px) 40vw, 100vw" />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-ink/85 via-brand-ink/35 to-transparent" />
           <RevealText
             as="h2"
-            id="closing-title"
-            text={closing.title}
+            id="supporters-title"
+            text={supporters.title}
             className="absolute inset-x-7 bottom-7 font-playfair text-[clamp(2.1rem,3.6vw,3.4rem)] font-normal leading-[1.05] !text-white sm:inset-x-10 sm:bottom-10"
           />
         </div>
         <ul className="flex flex-col divide-y divide-ink/15">
-          {closing.rows.map((row, i) => (
-            <Reveal key={row.cta} as="li" delay={i * 0.1} className="flex flex-1 flex-col justify-center gap-5 p-7 sm:p-10">
-              <p className="max-w-xl font-montserrat text-[16px] leading-relaxed text-ink/80">{row.text}</p>
-              <a
-                href={row.href}
-                {...(row.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="group flex h-12 max-w-md items-center justify-between rounded-full border border-ink/25 px-6 font-montserrat text-[14px] font-semibold text-ink transition-all duration-300 hover:border-brand-green hover:bg-brand-green hover:text-white"
-              >
-                {row.cta}
-                <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+          {SUPPORTERS.map((supporter, i) => (
+            <Reveal key={supporter.name} as="li" delay={i * 0.1} className="flex flex-1 items-center gap-6 p-7 sm:p-10">
+              {supporter.logo ? (
+                <Image src={supporter.logo} alt="" width={72} height={72} className="h-16 w-16 shrink-0 object-contain" />
+              ) : (
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-blue font-montserrat text-xs font-bold text-white">{supporter.initials}</span>
+              )}
+              <span className="flex flex-col gap-1">
+                <span className="font-playfair text-[clamp(1.5rem,2.4vw,2rem)] leading-tight text-ink">{supporter.name}</span>
+                {supporter.detail && <span className="font-montserrat text-[14px] text-ink/60">{supporter.detail}</span>}
+              </span>
             </Reveal>
           ))}
         </ul>

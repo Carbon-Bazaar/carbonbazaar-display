@@ -10,24 +10,26 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { JOURNEY, SECTION_IDS } from './content';
+import { ROCK_WEATHERING, SECTION_IDS } from './content';
+import CtaLink from './CtaLink';
 import { EASE, PaintReveal, Reveal, RevealText } from './motion';
 
-const STEP_COUNT = JOURNEY.steps.length;
+const { panels: PANELS } = ROCK_WEATHERING;
+const PANEL_COUNT = PANELS.length;
 
-/** How it works — five painted steps on a pinned, horizontally scrolling track. */
-export default function JourneyHorizontal() {
+/** Featured project: painted panels on a pinned, horizontally scrolling track with a growing vine. */
+export default function RockWeathering() {
   return (
-    <section id={SECTION_IDS.howItWorks} aria-label={JOURNEY.title} className="relative z-10 bg-white">
-      <DesktopJourney />
-      <MobileJourney />
+    <section id={SECTION_IDS.rockWeathering} aria-label={ROCK_WEATHERING.eyebrow} className="relative z-10 bg-white">
+      <DesktopTrack />
+      <MobileTimeline />
     </section>
   );
 }
 
 /* ───────────────────────── Desktop: pinned horizontal track ───────────────────────── */
 
-function DesktopJourney() {
+function DesktopTrack() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
@@ -57,46 +59,59 @@ function DesktopJourney() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] });
   const x = useTransform(() => -scrollYProgress.get() * travelMV.get());
   const vine = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.6 });
-  const [step, setStep] = useState(1);
+  const [panel, setPanel] = useState(1);
   useMotionValueEvent(scrollYProgress, 'change', (p) => {
-    setStep(Math.min(STEP_COUNT, Math.max(1, Math.round(p * (STEP_COUNT - 1)) + 1)));
+    setPanel(Math.min(PANEL_COUNT, Math.max(1, Math.round(p * (PANEL_COUNT - 1)) + 1)));
   });
+
+  // Keyboard users tabbing to the button at the end of the track: bring that end of the track into view.
+  const revealEnd = () => {
+    const section = sectionRef.current;
+    if (section) window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + travel });
+  };
 
   return (
     <div ref={sectionRef} className="relative hidden lg:block" style={{ height: `calc(100vh + ${travel}px)` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        {/* Step counter */}
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-clip">
+        {/* Panel counter */}
         <div className="absolute right-12 top-24 flex items-center gap-4 font-montserrat text-xs font-semibold tabular-nums text-ink/50">
-          <span className="text-ink">{String(step).padStart(2, '0')}</span>
+          <span className="text-ink">{String(panel).padStart(2, '0')}</span>
           <span className="relative h-px w-24 bg-ink/15">
             <motion.span style={{ scaleX: vine }} className="absolute inset-0 origin-left bg-brand-green" />
           </span>
-          <span>{String(STEP_COUNT).padStart(2, '0')}</span>
+          <span>{String(PANEL_COUNT).padStart(2, '0')}</span>
         </div>
 
         <motion.div ref={trackRef} style={{ x }} className="relative flex w-max items-stretch gap-16 pl-12 pr-[12vw] will-change-transform">
           {/* Intro panel */}
-          <div className="flex w-[34vw] max-w-[520px] shrink-0 flex-col justify-center">
-            <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{JOURNEY.eyebrow}</p>
+          <div className="flex w-[40vw] max-w-[620px] shrink-0 flex-col justify-center pb-16">
+            <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{ROCK_WEATHERING.eyebrow}</p>
             <RevealText
               as="h2"
-              text={JOURNEY.title}
-              className="mt-5 font-playfair text-[clamp(3rem,6vw,6.5rem)] font-normal leading-[0.95] tracking-[-0.02em] !text-ink"
+              text={ROCK_WEATHERING.title}
+              className="mt-5 font-playfair text-[clamp(2.4rem,4vw,4.25rem)] font-normal leading-[1.02] tracking-[-0.02em] !text-ink"
             />
-            <Reveal delay={0.3} as="p" className="mt-6 max-w-sm font-montserrat text-[16px] leading-relaxed text-ink/65">
-              {JOURNEY.intro}
-            </Reveal>
             <p className="mt-10 flex items-center gap-3 font-montserrat text-xs font-semibold uppercase tracking-[0.25em] text-ink/40">
               Keep scrolling
               <span aria-hidden="true" className="inline-block h-px w-12 bg-ink/30" />
             </p>
           </div>
 
-          {JOURNEY.steps.map((s, i) => (
-            <StepPanel key={s.title} index={i} title={s.title} body={s.body} art={s.art} />
+          {PANELS.map((p, i) => (
+            <TextPanel key={p.art} index={i} body={p.body} art={p.art} />
           ))}
 
-          {/* The vine growing beneath every step */}
+          {/* Where we are */}
+          <div onFocusCapture={revealEnd} className="flex w-[min(44vw,600px)] shrink-0 flex-col justify-center pb-32">
+            <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{ROCK_WEATHERING.statusLabel}</p>
+            <p className="mt-5 font-playfair text-[clamp(2.2rem,3.4vw,3.5rem)] leading-[1.06] tracking-[-0.015em] text-ink">{ROCK_WEATHERING.status}</p>
+            <p className="mt-5 max-w-md font-montserrat text-[16px] leading-relaxed text-ink/70">{ROCK_WEATHERING.statusNote}</p>
+            <CtaLink href={ROCK_WEATHERING.cta.href} className="mt-8 self-start">
+              {ROCK_WEATHERING.cta.label}
+            </CtaLink>
+          </div>
+
+          {/* The vine growing beneath every panel */}
           <Vine progress={vine} width={trackWidth} />
         </motion.div>
       </div>
@@ -104,7 +119,7 @@ function DesktopJourney() {
   );
 }
 
-function StepPanel({ index, title, body, art }: { index: number; title: string; body: string; art: string }) {
+function TextPanel({ index, body, art }: { index: number; body: string; art: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const centred = useInView(ref, { margin: '0px -45% 0px -45%' });
   return (
@@ -118,15 +133,9 @@ function StepPanel({ index, title, body, art }: { index: number; title: string; 
         >
           {String(index + 1).padStart(2, '0')}
         </span>
-        <div>
-          <h3 className="font-playfair text-[34px] font-normal leading-tight !text-ink">
-            <span className="sr-only">Step {index + 1}: </span>
-            {title}
-          </h3>
-          <p className="mt-3 max-w-md font-montserrat text-[16px] leading-relaxed text-ink/65">{body}</p>
-        </div>
+        <p className="max-w-lg font-montserrat text-[16px] leading-relaxed text-ink/75">{body}</p>
       </div>
-      {/* Leaf that sprouts from the vine as the step reaches centre stage */}
+      {/* Leaf that sprouts from the vine as the panel reaches centre stage */}
       <motion.svg
         aria-hidden="true"
         viewBox="0 0 40 40"
@@ -160,35 +169,42 @@ function Vine({ progress, width }: { progress: ReturnType<typeof useSpring>; wid
 
 /* ───────────────────────── Mobile / tablet: vertical timeline ───────────────────────── */
 
-function MobileJourney() {
+function MobileTimeline() {
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] });
   const stem = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
 
   return (
     <div className="px-6 py-24 sm:px-10 lg:hidden">
-      <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{JOURNEY.eyebrow}</p>
+      <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{ROCK_WEATHERING.eyebrow}</p>
       <RevealText
         as="h2"
-        text={JOURNEY.title}
-        className="mt-4 font-playfair text-[clamp(2.6rem,10vw,4rem)] font-normal leading-[0.95] tracking-[-0.02em] !text-ink"
+        text={ROCK_WEATHERING.title}
+        className="mt-4 font-playfair text-[clamp(2.2rem,8.5vw,3.6rem)] font-normal leading-[1.02] tracking-[-0.02em] !text-ink"
       />
-      <p className="mt-5 font-montserrat text-[15px] leading-relaxed text-ink/65">{JOURNEY.intro}</p>
 
       <ol ref={listRef} className="relative mt-14 space-y-14 pl-10">
         <span aria-hidden="true" className="absolute bottom-0 left-[11px] top-0 w-px bg-ink/15" />
         <motion.span aria-hidden="true" style={{ scaleY: stem }} className="absolute bottom-0 left-[10px] top-0 w-[3px] origin-top rounded-full bg-brand-green" />
-        {JOURNEY.steps.map((s, i) => (
-          <li key={s.title} className="relative">
+        {PANELS.map((p, i) => (
+          <li key={p.art} className="relative">
             <span className="absolute -left-10 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-brand-green font-montserrat text-[10px] font-bold text-white ring-4 ring-white">
               {i + 1}
             </span>
-            <PaintReveal src={s.art} className="aspect-[1090/328] w-full rounded-[14px]" />
-            <h3 className="mt-5 font-playfair text-[26px] font-normal leading-tight !text-ink">{s.title}</h3>
-            <p className="mt-2 font-montserrat text-[15px] leading-relaxed text-ink/65">{s.body}</p>
+            <PaintReveal src={p.art} className="aspect-[1090/328] w-full rounded-[14px]" />
+            <p className="mt-5 font-montserrat text-[15px] leading-relaxed text-ink/75">{p.body}</p>
           </li>
         ))}
       </ol>
+
+      <Reveal className="mt-16 border-t border-ink/15 pt-10">
+        <p className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-green">{ROCK_WEATHERING.statusLabel}</p>
+        <p className="mt-4 font-playfair text-[clamp(1.9rem,7vw,2.75rem)] leading-[1.08] text-ink">{ROCK_WEATHERING.status}</p>
+        <p className="mt-4 font-montserrat text-[15px] leading-relaxed text-ink/70">{ROCK_WEATHERING.statusNote}</p>
+        <CtaLink href={ROCK_WEATHERING.cta.href} className="mt-7">
+          {ROCK_WEATHERING.cta.label}
+        </CtaLink>
+      </Reveal>
     </div>
   );
 }

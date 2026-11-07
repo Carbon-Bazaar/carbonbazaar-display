@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import {
   animate,
@@ -111,16 +112,8 @@ export default function HeroBloom() {
         >
           {ready && (
             <>
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: EASE, delay: 0.5 }}
-                className="mb-6 font-montserrat text-[11px] font-semibold uppercase tracking-[0.32em] text-white/90 sm:text-xs"
-              >
-                {HERO.eyebrow}
-              </motion.p>
-              <h1 className="max-w-5xl font-gambetta text-[clamp(2.1rem,5.2vw,4.6rem)] font-semibold leading-[1.08] tracking-[-0.015em] !text-white">
-                <RevealText as="span" text={HERO.lines[0]} immediate delay={0.7} className="block" />
+              <h1 className="max-w-5xl font-gambetta text-[clamp(2rem,4.4vw,4rem)] font-semibold leading-[1.08] tracking-[-0.015em] !text-white [text-wrap:balance]">
+                <RevealText as="span" text={HERO.lines[0]} immediate delay={0.5} stagger={0.04} className="block" />
                 <RevealText as="span" text={HERO.lines[1]} immediate delay={0.95} className="block text-[#C8EBB0]" />
               </h1>
               <motion.p
@@ -139,19 +132,18 @@ export default function HeroBloom() {
               >
                 <button
                   type="button"
-                  onClick={() => scrollToId(SECTION_IDS.contact)}
+                  onClick={() => scrollToId(SECTION_IDS.whatWeDo)}
                   className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-brand-green px-7 font-montserrat text-[15px] font-semibold text-white shadow-[0_10px_30px_-10px_rgba(70,153,39,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-green-hover"
                 >
-                  Start your project
+                  {HERO.primary}
                   <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </button>
-                <button
-                  type="button"
-                  onClick={() => scrollToId(SECTION_IDS.howItWorks)}
+                <Link
+                  href="/contact"
                   className="inline-flex h-12 items-center rounded-full border border-white/60 px-7 font-montserrat text-[15px] font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10"
                 >
-                  See how it works
-                </button>
+                  {HERO.secondary}
+                </Link>
               </motion.div>
             </>
           )}

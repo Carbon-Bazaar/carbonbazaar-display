@@ -1,20 +1,24 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL, WORK_TABS } from '@/components/landing/content';
 
 export const dynamic = 'force-static';
 
+const LAST_MODIFIED = new Date('2026-11-05');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://carbonbazaar.shop',
-      lastModified: new Date('2024-05-31'),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: 'https://carbonbazaar.shop/about',
-      lastModified: new Date('2026-10-24'),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+  const pages: { path: string; priority: number }[] = [
+    { path: '', priority: 1.0 },
+    { path: '/work-with-us', priority: 0.9 },
+    ...WORK_TABS.map((tab) => ({ path: `/work-with-us/${tab.slug}`, priority: 0.8 })),
+    { path: '/learn', priority: 0.8 },
+    { path: '/about', priority: 0.8 },
+    { path: '/contact', priority: 0.7 },
   ];
+
+  return pages.map(({ path, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority,
+  }));
 }
