@@ -13,9 +13,12 @@ import {
 } from 'motion/react';
 import BrandLogo from './BrandLogo';
 import { HERO, SECTION_IDS } from './content';
-import { EASE, RevealText, useScrollToId } from './motion';
+import { EASE, RevealText, useScrollLock, useScrollToId } from './motion';
 
 const BLOOM_MASK = 'url(/textures/ink-bloom-mask.webp)';
+
+/** Longest the logo waits for the video; a very slow or failed download never holds the page longer. */
+const MAX_WAIT_MS = 10000;
 
 /** Pigment washes floating on the paper around the bloom (decorative). */
 const WASHES = [
@@ -34,13 +37,34 @@ export default function HeroBloom() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollToId = useScrollToId();
   const reduceMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
+  // True on first paint, so CSS can hold the page before the scripts arrive (see globals.css).
+  const [hold, setHold] = useState(true);
 
-  // Same behaviour as before: reveal once the video can play, or after 2.5s regardless.
+  // Reveal the hero once the video can play. It may already be playable before React attaches
+  // listeners, so check on mount as well.
   useEffect(() => {
-    const timer = setTimeout(() => setReady(true), 2500);
-    return () => clearTimeout(timer);
+    const video = videoRef.current;
+    const reveal = () => setReady(true);
+    if (!video || video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) return reveal();
+    const source = video.querySelector('source');
+    video.addEventListener('canplay', reveal);
+    source?.addEventListener('error', reveal);
+    const timer = setTimeout(reveal, MAX_WAIT_MS);
+    return () => {
+      video.removeEventListener('canplay', reveal);
+      source?.removeEventListener('error', reveal);
+      clearTimeout(timer);
+    };
   }, []);
+
+  // Keep the page under the logo until then, unless the visitor arrived at a section further down.
+  useEffect(() => {
+    if (window.location.hash || window.scrollY > 50) setHold(false);
+  }, []);
+  const loading = hold && !ready;
+  useScrollLock(loading);
 
   const bloom = useMotionValue(0);
   useEffect(() => {
@@ -64,7 +88,7 @@ export default function HeroBloom() {
   const cueOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   return (
-    <section id={SECTION_IDS.home} ref={sectionRef} aria-label="Introduction" className="relative h-[240vh]">
+    <section id={SECTION_IDS.home} ref={sectionRef} data-loading={loading || undefined} aria-label="Introduction" className="relative h-[240vh]">
       <div className="bg-paper-texture sticky top-0 h-[100svh] overflow-hidden">
         {/* Pigment washes on the paper */}
         <motion.div aria-hidden="true" style={{ opacity: washOpacity }} className="pointer-events-none absolute inset-0">
@@ -94,7 +118,7 @@ export default function HeroBloom() {
             playsInline
             preload="auto"
             aria-hidden="true"
-            onCanPlay={() => setReady(true)}
+            ref={videoRef}
             style={{ scale: videoScale }}
             className="absolute inset-0 h-full w-full object-cover"
           >

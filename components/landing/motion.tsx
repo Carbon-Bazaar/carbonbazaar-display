@@ -26,6 +26,7 @@ const NAV_OFFSET = -72;
 
 type ScrollToId = (id: string) => void;
 const ScrollToContext = createContext<ScrollToId>(() => {});
+const ScrollLockContext = createContext<(locked: boolean) => void>(() => {});
 
 /**
  * Smooth-scrolls to an element id (Lenis when available, native otherwise).
@@ -36,11 +37,24 @@ export function useScrollToId() {
 }
 
 /**
+ * Holds the page still while `locked` is true (e.g. under the loader), for both Lenis and native scrolling.
+ */
+export function useScrollLock(locked: boolean) {
+  const setLocked = useContext(ScrollLockContext);
+  useEffect(() => {
+    if (!locked) return;
+    setLocked(true);
+    return () => setLocked(false);
+  }, [locked, setLocked]);
+}
+
+/**
  * Lenis momentum scrolling for the landing page + a shared MotionConfig that
  * honours the visitor's reduced-motion preference everywhere below it.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const lockedRef = useRef(false);
   const reduceMotion = useReducedMotion();
   const router = useRouter();
 
@@ -48,6 +62,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     if (reduceMotion) return;
     const lenis = new Lenis({ autoRaf: true, lerp: 0.09, smoothWheel: true });
     lenisRef.current = lenis;
+    // A child may have asked for a lock before Lenis existed (child effects run first).
+    if (lockedRef.current) lenis.stop();
     return () => {
       lenis.destroy();
       lenisRef.current = null;
@@ -70,6 +86,15 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     },
     [reduceMotion, router],
   );
+
+  const setLocked = useCallback((locked: boolean) => {
+    lockedRef.current = locked;
+    const value = locked ? 'hidden' : '';
+    document.documentElement.style.overflow = value;
+    document.body.style.overflow = value;
+    if (locked) lenisRef.current?.stop();
+    else lenisRef.current?.start();
+  }, []);
 
   // Arriving with a hash (e.g. "/#impact" from the About page): land below the fixed header.
   // Sections above can still grow after mount (the pinned track measures itself) and the browser and
@@ -112,7 +137,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <ScrollToContext.Provider value={scrollToId}>{children}</ScrollToContext.Provider>
+      <ScrollToContext.Provider value={scrollToId}>
+        <ScrollLockContext.Provider value={setLocked}>{children}</ScrollLockContext.Provider>
+      </ScrollToContext.Provider>
     </MotionConfig>
   );
 }

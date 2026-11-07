@@ -58,6 +58,8 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* The hero video streams from Pexels; open that connection while the page is still loading */}
+        <link rel="preconnect" href="https://videos.pexels.com" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }} />
 
         <Script id="ai-meta" strategy="beforeInteractive">

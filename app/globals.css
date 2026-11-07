@@ -527,3 +527,10 @@
     background: var(--forest);
   }
 }
+
+/* Hold the home page under the loader until the hero video is ready, from the very first paint
+   (HeroBloom removes data-loading). Visitors arriving at a #section are never held. */
+html:has(#home[data-loading]):not(:has(:target)),
+html:has(#home[data-loading]):not(:has(:target)) body {
+  overflow: hidden;
+}
