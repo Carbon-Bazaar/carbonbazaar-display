@@ -90,7 +90,12 @@ export default function LandingFooter() {
         </div>
 
         <div className="flex flex-col gap-3 py-6 text-[13px] text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {FOOTER.legalName}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {FOOTER.legalName}. All rights reserved.{' '}
+            <Link href="/privacy" className="underline underline-offset-2 transition-colors hover:text-white">
+              Privacy policy
+            </Link>
+          </p>
           <button type="button" onClick={() => scrollToId(SECTION_IDS.home)} className="self-start transition-colors hover:text-white sm:self-auto">
             Back to top ↑
           </button>
