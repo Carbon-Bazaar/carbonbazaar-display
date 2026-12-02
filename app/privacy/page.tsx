@@ -15,7 +15,7 @@ const EFFECTIVE_DATE = '2 December 2026';
 const COMPANY = {
   legalName: 'CARBN BAZAAR PRIVATE LIMITED',
   cin: 'U62011GA2026PTC017973',
-  address: 'Sr. No. 155/6, Vodlemol, Kakoda, Quepem, South Goa, Goa 403706, India',
+  address: 'Sr. No. 155/6, Vodlemol, Kakoda, Curchorem, South Goa, Goa 403706, India',
   email: CONTACT_DETAILS.email,
   grievanceOfficer: 'Shrinivas Inamdar',
   grievanceTitle: 'Co-Founder & COO',
