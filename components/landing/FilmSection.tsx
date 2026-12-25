@@ -16,7 +16,7 @@ export default function FilmSection() {
         <Reveal className="order-last lg:order-first">
           <div className="relative aspect-video overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_-30px_rgba(15,46,34,0.45)]">
             {playing ? (
-              <video src={FILM.src} poster={FILM.poster} controls autoPlay playsInline className="h-full w-full" aria-label={FILM.title} />
+              <video ref={(v) => v?.focus()} src={FILM.src} poster={FILM.poster} controls autoPlay playsInline className="h-full w-full" aria-label={FILM.title} />
             ) : (
               <button
                 type="button"
