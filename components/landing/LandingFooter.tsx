@@ -23,7 +23,7 @@ export default function LandingFooter() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/textures/wash-sky.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -left-32 top-10 w-[560px] opacity-20 mix-blend-screen" />
 
-      <div className="relative mx-auto max-w-[1440px] px-6 pt-24 sm:px-10 lg:px-12">
+      <div className="relative mx-auto max-w-[2560px] px-6 pt-24 sm:px-10 lg:px-12">
         <div className="grid gap-x-10 gap-y-14 border-b border-white/15 pb-16 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
           <div className="sm:col-span-2 lg:col-span-4 xl:col-span-1">
             <p className="max-w-sm font-playfair text-[28px] leading-snug text-white">{FOOTER.blurb}</p>
@@ -105,7 +105,7 @@ export default function LandingFooter() {
       {/* Giant logo (the site's vector wordmark), shown in full; settles into place as you reach the end */}
       <div aria-hidden="true" className="relative select-none px-2 pb-12 pt-4 text-center text-[clamp(2.4rem,7.5vw,6.25rem)] leading-none sm:pb-16">
         <motion.div style={{ y: logoY, opacity: logoOpacity }} className="inline-block">
-          <BrandLogo size="inherit" tone="light" />
+          <BrandLogo size="inherit" />
         </motion.div>
       </div>
     </footer>

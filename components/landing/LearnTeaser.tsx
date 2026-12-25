@@ -10,7 +10,7 @@ import { Reveal, RevealText } from './motion';
 export default function LearnTeaser() {
   return (
     <section id={SECTION_IDS.learn} aria-labelledby="learn-title" className="relative z-10 bg-white">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-6 py-24 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-20 lg:px-12 lg:py-32">
+      <div className="mx-auto grid max-w-[2560px] gap-14 px-6 py-24 sm:px-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-20 lg:px-12 lg:py-32">
         <div>
           <RevealText
             as="h2"

@@ -38,7 +38,7 @@ function AboutHero() {
 
   return (
     <section ref={ref} aria-labelledby="about-title" className="bg-paper-texture relative overflow-hidden pt-24 lg:pt-28">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pb-16 sm:px-10 lg:min-h-[86svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 lg:px-12 lg:pb-24">
+      <div className="mx-auto grid max-w-[2560px] items-center gap-10 px-6 pb-16 sm:px-10 lg:min-h-[86svh] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 lg:px-12 lg:pb-24">
         {/* The painting: Goa's Sal River in watercolour, blooming open like wet pigment */}
         <motion.div
           aria-hidden="true"
@@ -105,7 +105,7 @@ function AboutHero() {
 function AboutStory() {
   const { story } = ABOUT;
   return (
-    <section aria-labelledby="about-story-title" className="mx-auto grid max-w-[1440px] gap-12 px-6 py-24 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0 lg:px-12 lg:py-32">
+    <section aria-labelledby="about-story-title" className="mx-auto grid max-w-[2560px] gap-12 px-6 py-24 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-0 lg:px-12 lg:py-32">
       {/* Stacked print, like a photo pinned to the page */}
       <Reveal className="lg:pr-14">
         <figure className="relative mx-auto aspect-[4/3] w-full max-w-[560px] lg:sticky lg:top-28">
@@ -140,7 +140,7 @@ function AboutStory() {
 
 function TalkStrip() {
   return (
-    <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-12">
+    <div className="mx-auto max-w-[2560px] px-6 sm:px-10 lg:px-12">
       <Reveal className="flex flex-col gap-6 rounded-[22px] border border-ink/15 bg-paper/60 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
         <p className="max-w-xl font-playfair text-[clamp(1.5rem,2.6vw,2.2rem)] leading-tight text-ink">{ABOUT.talk}</p>
         <div className="flex flex-wrap gap-3">
@@ -171,7 +171,7 @@ function TalkStrip() {
 function Team() {
   const { team } = ABOUT;
   return (
-    <section aria-labelledby="team-title" className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+    <section aria-labelledby="team-title" className="mx-auto max-w-[2560px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
       <RevealText
         as="h2"
         id="team-title"
@@ -230,7 +230,7 @@ function Portrait({ name, initials, photo }: { name: string; initials: string; p
 function Supporters() {
   const { supporters } = ABOUT;
   return (
-    <section aria-labelledby="supporters-title" className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-10 lg:px-12 lg:pb-32">
+    <section aria-labelledby="supporters-title" className="mx-auto max-w-[2560px] px-6 pb-24 sm:px-10 lg:px-12 lg:pb-32">
       <div className="grid overflow-hidden rounded-[22px] border border-ink/15 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="relative min-h-[320px] overflow-hidden bg-brand-ink lg:min-h-[420px]">
           <PaintReveal src={supporters.art} className="absolute inset-0" sizes="(min-width: 1024px) 40vw, 100vw" />
@@ -246,7 +246,7 @@ function Supporters() {
           {SUPPORTERS.map((supporter, i) => (
             <Reveal key={supporter.name} as="li" delay={i * 0.1} className="flex flex-1 items-center gap-6 p-7 sm:p-10">
               {supporter.logo ? (
-                <Image src={supporter.logo} alt="" width={72} height={72} className="h-16 w-16 shrink-0 object-contain" />
+                <Image src={supporter.logo.src} alt="" width={supporter.logo.width} height={supporter.logo.height} className="h-20 w-[104px] shrink-0 object-contain object-left sm:h-24 sm:w-[180px]" />
               ) : (
                 <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-blue font-montserrat text-xs font-bold text-white">{supporter.initials}</span>
               )}

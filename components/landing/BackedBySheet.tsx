@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { cn } from '@/lib/utils';
@@ -10,8 +10,8 @@ import { RevealText } from './motion';
 /** Below this count a looping marquee just shows the same logos over and over, so they sit still instead. */
 const MARQUEE_FROM = 3;
 
-/** Supporters repeated so the strip is wider than any screen before it loops. */
-const STRIP = [...SUPPORTERS, ...SUPPORTERS, ...SUPPORTERS];
+/** Times the supporters repeat. The strip slides by half its length, so it must be even; ten covers a 4K-wide screen. */
+const STRIP_GROUPS = 10;
 
 /**
  * A sheet of paper that slides up over the pinned hero — corners square off and
@@ -35,7 +35,7 @@ export default function BackedBySheet() {
           style={{ borderTopLeftRadius: radius, borderTopRightRadius: radius }}
           className="bg-paper-texture overflow-hidden pb-16 pt-14 shadow-[0_-30px_60px_-30px_rgba(15,46,34,0.35)] sm:pt-20"
         >
-          <div className="mx-auto max-w-[1440px] px-6 text-center lg:px-12">
+          <div className="mx-auto max-w-[2560px] px-6 text-center lg:px-12">
             <RevealText
               as="h2"
               id="backed-by-title"
@@ -45,20 +45,32 @@ export default function BackedBySheet() {
           </div>
 
           {SUPPORTERS.length < MARQUEE_FROM ? (
-            <div className="mt-12 border-y border-ink/10">
-              <ul className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-20 gap-y-8 px-6 py-8 lg:px-12">
+            <div className="mt-12 border-y border-ink/10 py-10 sm:py-12">
+              <ul className="mx-auto flex max-w-[2560px] flex-wrap items-center justify-center gap-x-20 gap-y-10 px-6 sm:gap-x-32 lg:px-12">
                 {SUPPORTERS.map((supporter) => (
                   <SupporterItem key={supporter.name} supporter={supporter} />
                 ))}
               </ul>
             </div>
           ) : (
-            <div className="group relative mt-12 overflow-hidden border-y border-ink/10 py-8 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-              <ul className="flex w-max animate-marquee items-center gap-16 pr-16 group-hover:[animation-play-state:paused] motion-reduce:animate-none sm:gap-24 sm:pr-24">
-                {[...STRIP, ...STRIP].map((supporter, i) => (
-                  <SupporterItem key={`${supporter.name}-${i}`} supporter={supporter} hidden={i >= SUPPORTERS.length} muted />
+            <div className="mt-12 overflow-hidden border-y border-ink/10 py-10 sm:py-12 motion-safe:[mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+              {/* With reduced motion the repeats are gone and the first list stands still, centred. */}
+              <div className="flex w-max animate-marquee [animation-duration:130s] hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:justify-center">
+                {Array.from({ length: STRIP_GROUPS }, (_, group) => (
+                  <ul
+                    key={group}
+                    aria-hidden={group > 0 || undefined}
+                    className={cn(
+                      'flex shrink-0 items-center gap-20 pr-20 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-10 motion-reduce:px-6 sm:gap-32 sm:pr-32 motion-reduce:sm:pr-6',
+                      group > 0 && 'motion-reduce:hidden',
+                    )}
+                  >
+                    {SUPPORTERS.map((supporter) => (
+                      <SupporterItem key={supporter.name} supporter={supporter} />
+                    ))}
+                  </ul>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         </motion.div>
@@ -67,20 +79,27 @@ export default function BackedBySheet() {
   );
 }
 
-function SupporterItem({ supporter, hidden, muted }: { supporter: Supporter; hidden?: boolean; muted?: boolean }) {
+/** A logo with its name set under it like a museum label; the name is what screen readers get, so the image alt is empty. */
+function SupporterItem({ supporter: { name, detail, logo, initials } }: { supporter: Supporter }) {
   return (
-    <li
-      aria-hidden={hidden}
-      className={cn('flex shrink-0 items-center gap-4 transition duration-500', muted && 'opacity-70 grayscale hover:opacity-100 hover:grayscale-0')}
-    >
-      {supporter.logo ? (
-        <Image src={supporter.logo} alt="" width={56} height={56} className="h-12 w-auto object-contain" />
-      ) : (
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue font-montserrat text-xs font-bold text-white">{supporter.initials}</span>
-      )}
-      <span className="flex flex-col">
-        <span className="font-playfair text-[22px] leading-tight text-ink">{supporter.name}</span>
-        {supporter.detail && <span className="max-w-[240px] font-montserrat text-[11px] leading-snug text-ink/55">{supporter.detail}</span>}
+    <li className="flex shrink-0 flex-col items-center gap-4">
+      <span className="flex h-[108px] items-center sm:h-32">
+        {logo ? (
+          <Image
+            src={logo.src}
+            alt=""
+            width={logo.width}
+            height={logo.height}
+            style={{ '--logo-h': `${logo.stripHeight}px` } as CSSProperties}
+            className="h-[calc(var(--logo-h)*0.84)] w-auto max-w-none sm:h-[var(--logo-h)]"
+          />
+        ) : (
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-blue font-montserrat text-sm font-bold text-white">{initials}</span>
+        )}
+      </span>
+      <span className="flex items-baseline gap-2.5 whitespace-nowrap">
+        <span className="font-playfair text-[17px] leading-tight text-ink">{name}</span>
+        {detail && <span className="font-montserrat text-[12px] leading-tight text-ink/65">{detail}</span>}
       </span>
     </li>
   );

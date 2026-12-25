@@ -18,7 +18,7 @@ export default function LearnPage() {
       <section aria-labelledby="learn-page-title" className="relative overflow-hidden pt-28 lg:pt-36">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/textures/wash-peach.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -right-16 -top-10 w-[46vw] max-w-[560px] opacity-70" />
-        <div className="relative mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-12">
+        <div className="relative mx-auto max-w-[2560px] px-6 sm:px-10 lg:px-12">
           <RevealText
             as="h1"
             id="learn-page-title"
@@ -39,7 +39,7 @@ export default function LearnPage() {
         </div>
       </section>
 
-      <div className="relative mx-auto mt-16 grid max-w-[1440px] lg:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <div className="relative mx-auto mt-16 grid max-w-[2560px] lg:mt-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <aside className="hidden lg:block">
           <div className="sticky top-[72px] px-12 pt-10">
             <h2 className="mb-5 font-montserrat text-[11px] font-semibold uppercase tracking-[0.3em] !text-ink/50">{LEARN.guidesLabel}</h2>
@@ -57,7 +57,7 @@ export default function LearnPage() {
       <section id={INVITE.id} aria-labelledby="invite-title" className="relative mt-8 overflow-hidden border-t border-ink/15">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/textures/wash-sage.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -left-24 top-10 w-[420px] opacity-60" />
-        <div className="relative mx-auto grid max-w-[1440px] gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-12 lg:py-28">
+        <div className="relative mx-auto grid max-w-[2560px] gap-12 px-6 py-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-12 lg:py-28">
           <div>
             <RevealText
               as="h2"

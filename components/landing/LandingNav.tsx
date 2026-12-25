@@ -67,9 +67,9 @@ export default function LandingNav({ tone = 'auto' }: { tone?: 'auto' | 'paper' 
           light && 'bg-gradient-to-b from-black/35 to-transparent',
         )}
       >
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-6 px-5 lg:px-12">
+        <div className="mx-auto flex h-[72px] max-w-[2560px] items-center justify-between gap-6 px-5 lg:px-12">
           <button type="button" onClick={() => go(SECTION_IDS.home)} aria-label={`${SITE_NAME}, home`} className="shrink-0">
-            <BrandLogo size="sm" tone={light ? 'light' : 'brand'} />
+            <BrandLogo size="sm" />
           </button>
 
           <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">

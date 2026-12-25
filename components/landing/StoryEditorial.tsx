@@ -19,7 +19,7 @@ export default function StoryEditorial() {
 
   return (
     <section id={SECTION_IDS.whatWeDo} aria-label={WHAT_WE_DO.title} className="bg-paper-texture relative z-10">
-      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="mx-auto grid max-w-[2560px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <aside className="hidden lg:block">
           <div className="sticky top-[72px] flex h-[calc(100vh-72px)] flex-col justify-between px-12 pb-12 pt-10">
             <div>

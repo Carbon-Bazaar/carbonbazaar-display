@@ -15,7 +15,7 @@ const CONFIRMED: Record<
   'governmentOfGoa' | 'startupPromotionCell' | 'dpiitRecognition' | 'goaCollegeOfAgriculture' | 'curchoremMunicipalCouncil',
   boolean
 > = {
-  governmentOfGoa: false,
+  governmentOfGoa: true,
   startupPromotionCell: false,
   dpiitRecognition: false,
   goaCollegeOfAgriculture: false,
@@ -56,7 +56,7 @@ export const CONTACT_DETAILS = {
 /* ───────────────────────── Home ───────────────────────── */
 
 export const HERO = {
-  lines: ['Carbon removal and carbon market infrastructure for India.', 'Starting in Goa.'],
+  lines: ['Carbon Removal And Carbon Market Infrastructure For India.', 'Starting In Goa.'],
   description:
     'We are building ways to pull carbon out of the air on Indian farmland, and the tools businesses and governments need to work in India’s new carbon market.',
   primary: 'See our work',
@@ -67,14 +67,42 @@ export const HERO = {
 export interface Supporter {
   name: string;
   detail: string | null;
-  logo: string | null;
+  logo: SupporterLogo | null;
   initials: string;
 }
 
+/**
+ * `width` and `height` are the file's own pixels (transparent background). `stripHeight` is the height in
+ * px on the home page strip: set per logo so a wide, a square and a tall one carry the same visual weight.
+ */
+export interface SupporterLogo {
+  src: string;
+  width: number;
+  height: number;
+  stripHeight: number;
+}
+
+// Logo files: MeitY and Government of Goa from Wikimedia Commons (Ministry_of_Electronics_and_Information_Technology.svg,
+// Emblem_of_Goa.svg), FiiRE from its own site (fiire.org.in). Shown unaltered; do not recolour or crop them.
 export const SUPPORTERS: Supporter[] = [
-  { name: 'MeitY', detail: 'GENESIS EiR 2.0', logo: '/supporters/meity.png', initials: 'MeitY' },
-  { name: 'FiiRE Goa', detail: null, logo: '/supporters/Fire-logo.webp', initials: 'FiiRE' },
-  ...onlyIf<Supporter>(CONFIRMED.governmentOfGoa, { name: 'Government of Goa', detail: null, logo: '/supporters/Goa Government.png', initials: 'Goa' }),
+  {
+    name: 'MeitY',
+    detail: 'GENESIS EiR 2.0',
+    logo: { src: '/supporters/meity.webp', width: 1000, height: 329, stripHeight: 80 },
+    initials: 'MeitY',
+  },
+  {
+    name: 'FiiRE Goa',
+    detail: null,
+    logo: { src: '/supporters/fiire.webp', width: 776, height: 549, stripHeight: 96 },
+    initials: 'FiiRE',
+  },
+  ...onlyIf<Supporter>(CONFIRMED.governmentOfGoa, {
+    name: 'Government of Goa',
+    detail: null,
+    logo: { src: '/supporters/government-of-goa.webp', width: 443, height: 640, stripHeight: 128 },
+    initials: 'Goa',
+  }),
   ...onlyIf<Supporter>(CONFIRMED.startupPromotionCell, { name: 'Startup Promotion Cell Goa', detail: null, logo: null, initials: 'SPC' }),
 ];
 

@@ -50,22 +50,35 @@
     scroll-behavior: smooth;
   }
 
-  /* Custom Scrollbar */
+  /* Scroll bars, everywhere: a thin bar with air on both sides (the transparent border is the
+     gap), so it never touches the edge of a page, card, menu, dialog or table. */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 14px;
+    height: 14px;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--warm-white);
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--sage-light);
+    background: #9dae93;
+    background-clip: padding-box;
+    border: 4px solid transparent;
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
     background: var(--sage);
+    background-clip: padding-box;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #9dae93 transparent;
+    }
   }
 
   * {

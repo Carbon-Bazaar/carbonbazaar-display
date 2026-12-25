@@ -39,7 +39,7 @@ export default function WorkShell({ children }: { children: ReactNode }) {
       <section aria-labelledby="work-page-title" className="bg-paper-texture relative overflow-hidden pt-28 lg:pt-36">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/textures/wash-sky.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -right-16 -top-10 w-[46vw] max-w-[560px] opacity-70" />
-        <div className="relative mx-auto max-w-[1440px] px-6 pb-10 sm:px-10 lg:px-12 lg:pb-16">
+        <div className="relative mx-auto max-w-[2560px] px-6 pb-10 sm:px-10 lg:px-12 lg:pb-16">
           <RevealText
             as="h1"
             id="work-page-title"
@@ -60,7 +60,7 @@ export default function WorkShell({ children }: { children: ReactNode }) {
       </section>
 
       <div id={TABS_ID} className="bg-paper-texture relative z-10">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+        <div className="mx-auto grid max-w-[2560px] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           {/* Phones / tablets: a scrolling row of tabs pinned under the header */}
           <nav ref={rowRef} aria-label={WORK.title} data-lenis-prevent className="bg-paper-texture sticky top-[72px] z-20 overflow-x-auto border-y border-ink/15 lg:hidden">
             <ul className="flex w-max gap-2 px-6 py-3 sm:px-10">

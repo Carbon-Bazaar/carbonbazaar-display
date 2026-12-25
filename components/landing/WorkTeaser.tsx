@@ -24,7 +24,7 @@ export default function WorkTeaser() {
 
   return (
     <section id={SECTION_IDS.workWithUs} aria-labelledby="work-title" className="bg-paper-texture relative z-10 overflow-hidden">
-      <div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
+      <div className="mx-auto max-w-[2560px] px-6 py-24 sm:px-10 lg:px-12 lg:py-32">
         <RevealText
           as="h2"
           id="work-title"

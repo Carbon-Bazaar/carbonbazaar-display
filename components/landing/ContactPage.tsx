@@ -17,7 +17,7 @@ export default function ContactPage() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/textures/wash-peach.webp" alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-16 w-[460px] opacity-60" />
 
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 px-6 pb-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-12 lg:pb-28">
+      <div className="relative mx-auto grid max-w-[2560px] gap-12 px-6 pb-20 sm:px-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:px-12 lg:pb-28">
         <div>
           <RevealText
             as="h1"
