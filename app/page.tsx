@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import LandingNav from '@/components/landing/LandingNav';
 import HeroBloom from '@/components/landing/HeroBloom';
 import BackedBySheet from '@/components/landing/BackedBySheet';
+import FilmSection from '@/components/landing/FilmSection';
 import StoryEditorial from '@/components/landing/StoryEditorial';
 import RockWeathering from '@/components/landing/RockWeathering';
 import WorkTeaser from '@/components/landing/WorkTeaser';
@@ -23,6 +24,7 @@ export default function Home() {
       <main className="bg-paper">
         <HeroBloom />
         <BackedBySheet />
+        <FilmSection />
         <StoryEditorial />
         <RockWeathering />
         <WorkTeaser />

@@ -553,3 +553,12 @@ export const ABOUT = {
     art: '/images/about/monsoon-paddy.webp',
   },
 } as const;
+
+/** The explainer film on the home page (subtitles are part of the picture). */
+export const FILM = {
+  title: 'Carbon Bazaar in four minutes',
+  text: 'Meet Sunita, a farmer in Goa, and see how land can take carbon out of the air.',
+  length: '3:55',
+  src: '/film/carbon-bazaar-film.mp4',
+  poster: '/film/poster.webp',
+} as const;
