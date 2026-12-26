@@ -423,7 +423,7 @@ export interface FormField {
 
 const options = (...labels: string[]) => labels.map((label) => ({ value: label, label }));
 
-// Field names must match public/__forms.html, which is what Netlify reads at deploy time.
+// The platform's /api/contact accepts exactly these form and field names: change both together.
 const NAME_FIELD: FormField = { name: 'name', label: 'Name', required: true, autoComplete: 'name' };
 const ORGANISATION_FIELD: FormField = { name: 'organisation', label: 'Organisation', autoComplete: 'organization' };
 const EMAIL_FIELD: FormField = { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' };

@@ -101,10 +101,9 @@ export default function PrivacyPolicy() {
             they need it:
           </p>
           <ul className={UL}>
-            <li>Netlify, which hosts this website and stores form submissions;</li>
             <li>Google, which provides Google Analytics;</li>
             <li>our email hosting provider, which hosts the info@carbonbazaar.co.in mailbox;</li>
-            <li>Amazon Web Services, which hosts our platform and delivers our emails; and</li>
+            <li>Amazon Web Services, which hosts this website and our platform, and delivers our emails and the messages sent with our forms; and</li>
             <li>
               once the marketplace is live, payment and identity verification providers (Razorpay and Cashfree) for
               people who use it.

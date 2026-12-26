@@ -5,8 +5,9 @@ import { ArrowRight, Check, ChevronDown, Mail } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { CONTACT_DETAILS, FORM_COPY, type FormField } from './content';
 
-// The site is a static export, so forms post to the page Netlify Forms reads at deploy time.
-const NETLIFY_FORMS_PATH = '/__forms.html';
+// This site has no server of its own: the host hands this address on to our platform, which
+// checks the form and mails it to the team (Amplify rewrite rule; public/_redirects on Netlify).
+const SUBMIT_PATH = '/api/contact';
 
 const CONTROL =
   'w-full rounded-[14px] border border-ink/20 bg-white/70 px-4 font-montserrat text-[15px] text-ink transition-colors focus:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green/25';
@@ -20,7 +21,7 @@ interface LeadFormProps {
   className?: string;
 }
 
-/** Sends to Netlify Forms; if that fails, offers the same details as a pre-filled email so nothing is lost. */
+/** Sends to our mail route; if that fails, offers the same details as a pre-filled email so nothing is lost. */
 export default function LeadForm({ name, fields, submit, className }: LeadFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>('idle');
@@ -43,10 +44,10 @@ export default function LeadForm({ name, fields, submit, className }: LeadFormPr
     const data = new FormData(event.currentTarget);
     setStatus('sending');
     try {
-      const response = await fetch(NETLIFY_FORMS_PATH, {
+      const response = await fetch(SUBMIT_PATH, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data)),
       });
       if (!response.ok) throw new Error(`Form post failed: ${response.status}`);
       setStatus('sent');
@@ -71,7 +72,7 @@ export default function LeadForm({ name, fields, submit, className }: LeadFormPr
   return (
     <form ref={formRef} name={name} onSubmit={handleSubmit} className={cn('grid gap-5 sm:grid-cols-2', className)}>
       <input type="hidden" name="form-name" value={name} />
-      {/* Honeypot: hidden from people, filled in by bots, and Netlify discards those submissions */}
+      {/* Honeypot: hidden from people, filled in by bots, the mail route discards those submissions */}
       <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
       {fields.map((field) => (

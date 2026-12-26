@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /__forms.html
 
 Sitemap: https://www.carbonbazaar.co.in/sitemap.xml
