@@ -1,2 +1,2 @@
-# Used only while the site is on Netlify; on AWS the same rule is set in Amplify.
+# Used only while the site is on Netlify; on AWS next.config.js has the same rule.
 /api/contact  https://dev.carbonbazaar.co.in/api/contact  200

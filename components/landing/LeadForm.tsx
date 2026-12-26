@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { CONTACT_DETAILS, FORM_COPY, type FormField } from './content';
 
 // This site has no server of its own: the host hands this address on to our platform, which
-// checks the form and mails it to the team (Amplify rewrite rule; public/_redirects on Netlify).
+// checks the form and mails it to the team (next.config.js on AWS; public/_redirects on Netlify).
 const SUBMIT_PATH = '/api/contact';
 
 const CONTROL =
