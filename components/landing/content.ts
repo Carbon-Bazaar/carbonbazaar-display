@@ -88,19 +88,19 @@ export const SUPPORTERS: Supporter[] = [
   {
     name: 'MeitY',
     detail: 'GENESIS EiR 2.0',
-    logo: { src: '/supporters/meity.webp', width: 1000, height: 329, stripHeight: 80 },
+    logo: { src: '/supporters/meity.webp', width: 1000, height: 329, stripHeight: 60 },
     initials: 'MeitY',
   },
   {
     name: 'FiiRE Goa',
     detail: null,
-    logo: { src: '/supporters/fiire.webp', width: 776, height: 549, stripHeight: 96 },
+    logo: { src: '/supporters/fiire.webp', width: 776, height: 549, stripHeight: 72 },
     initials: 'FiiRE',
   },
   ...onlyIf<Supporter>(CONFIRMED.governmentOfGoa, {
     name: 'Government of Goa',
     detail: null,
-    logo: { src: '/supporters/government-of-goa.webp', width: 443, height: 640, stripHeight: 128 },
+    logo: { src: '/supporters/government-of-goa.webp', width: 443, height: 640, stripHeight: 96 },
     initials: 'Goa',
   }),
   ...onlyIf<Supporter>(CONFIRMED.startupPromotionCell, { name: 'Startup Promotion Cell Goa', detail: null, logo: null, initials: 'SPC' }),
